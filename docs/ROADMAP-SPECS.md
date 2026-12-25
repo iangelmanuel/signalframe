@@ -5,10 +5,10 @@ Lista de specs del proyecto: los ya implementados y los `/spec` que quedan por l
 ## Cómo usarlo
 
 1. Copia el comando `/spec …` de la entrada que toque.
-2. Responde a las preguntas. El spec se guarda en `specs/NN-slug.md` como `Borrador`.
-3. Reléelo y cambia tú el estado a `Aprobado`.
-4. Lanza `/spec-impl NN-slug`. Crea la rama `spec-NN-slug` y avanza paso a paso.
-5. Verifica los criterios, marca el spec como `Implementado`, haz merge y marca las casillas en este documento y en `ROADMAP.md`.
+2. Responde a las preguntas. El spec se guarda en `specs/NN-slug.md` como `pending`.
+3. Reléelo y apruébalo con `/spec-approved NN`.
+4. Lanza `/spec-impl NN`. Crea la rama `spec-NN-slug` y avanza paso a paso, con un commit por paso.
+5. Al terminar comprueba los criterios y marca el spec como `implemented`. Haz merge y marca las casillas en este documento y en `ROADMAP.md`.
 
 `/spec` numera solo (el siguiente libre es el 34). Los códigos `R01`, `R02`… de abajo identifican entradas de este roadmap, no el número del spec.
 
@@ -16,7 +16,7 @@ Lista de specs del proyecto: los ya implementados y los `/spec` que quedan por l
 
 `/spec` debe respetarlas sin volver a preguntarlas:
 
-- Escrito en español. Estados: `Borrador`, `En revisión`, `Aprobado`, `Implementado`, `Obsoleto`.
+- Escrito en español. Estados: `pending`, `approved`, `in-progress`, `implemented`, `obsolete`. Los specs 01 a 33 conservan su cabecera anterior.
 - Solo Windows. Rust, GPUI, Direct3D 11 y Media Foundation. Sin ffmpeg ni Electron.
 - Todo el `unsafe` va en `crates/platform`; `src/` mantiene `#![forbid(unsafe_code)]`.
 - Lo que no se usa no consume: nada gasta CPU, GPU ni hilos si está desactivado.
